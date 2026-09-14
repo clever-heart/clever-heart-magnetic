@@ -14,7 +14,7 @@ QQ Group: 629077739
 <div align="center">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Android-brightgreen.svg" alt="Platform">
   <img src="https://img.shields.io/badge/Language-Flutter-blue.svg" alt="Language">
-  <img src="https://img.shields.io/badge/Version-1.0.8-orange.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-1.0.9-orange.svg" alt="Version">
 </div>
 
 <div align="right">
@@ -25,80 +25,132 @@ QQ Group: 629077739
 
 ## 📖 Introduction
 
-**Clever Heart Magnetic Collection** is a lightweight magnet link and ED2K link collection management tool. All data is stored completely locally, no user information is uploaded, protecting your privacy. If the software becomes popular, I will consider open-sourcing it.
+**Clever Heart Magnetic Collection** is a magnet link and ED2K link collection management tool, with streaming playback, 115/Quark cloud drives and a built-in browser included. All data is stored completely locally, no user information is uploaded, protecting your privacy. If the software becomes popular, I will consider open-sourcing it.
+
+---
+
+## 📑 Contents
+
+- [Main Features](#-main-features)
+- [Known Limitations](#-known-limitations)
+- [Download & Install](#-download--install)
+- [App Screenshots](#️-app-screenshots)
+- [User Guide](#-user-guide)
+- [FAQ](#-faq)
+- [Privacy Statement](#-privacy-statement)
+- [Disclaimer](#-disclaimer)
+- [Contact Author](#-contact-author)
+- [Changelog](#-changelog)
 
 ---
 
 ## ✨ Main Features
 
 ### 🔍 Search & Collection
-- Support custom search sources (GET-link config supported) for quick resource discovery
+- Custom search sources, with GET template config and subscription source import (one-tap import from URL)
 - Top mode switch (subscription/local), visual explore source management
-- One-click collection of magnet/ED2K links
-- Save recent search history
+- One-click collection of magnet/ED2K links, or save the web page link itself and parse resources from it later
+- Series collection: auto-detect the episode list on a page and save the whole season in one go (page structures vary, it does not always get it right)
+- Search history: explore, collection, 115, history and new tab share one history dropdown; entries are only recorded after you confirm, so half-typed keywords never land in history
+- Subscription update check: revisit a favorite's source page and new magnets get a red badge on the card, ready to merge in; can be toggled per item
+- LAN favorites quick sync: one-tap sync between devices on the same network
 
 ### 📂 Category Management
 - Flexible category system: create, rename, delete, hide
 - Batch operations: multi-select, batch delete, batch move, batch share
-- Support manual sorting, sort by time, sort by name
+- Sorting: manual drag, by time, by name, random
 
 ### 🎬 Online Playback
-- Support VOD and P2P playback modes
-- Auto-parse magnet link file list, multi-file selection playback
-- Player features: subtitle search & settings, screenshot save, resume playback, audio/subtitle track switching, video adjustment (brightness/contrast/saturation), lock screen mode
-- Support external playback: Android launch system player, desktop copy playback link
-- VOD/P2P mode auto-remembers last selection
+- Two playback modes, the last one you picked is remembered:
+  - **VOD** (Android only): built-in multi-source acceleration, usually faster to start and download for popular resources; falls back to P2P automatically if init fails
+  - **P2P** (all platforms, including Windows): built-in libtorrent, no third-party SDK needed
+- Magnet metadata is resolved through multiple channels; once the file list is out you can play a single episode or everything
+- Player: online subtitle search & mount, subtitle/audio track switching, video adjustment (brightness/contrast/saturation), screenshot save, lock screen, 0.25x - 5x speed, sequential / shuffle / repeat one / repeat all
+- Both the speed and the play mode are remembered from last time
+- Resume records are kept per file (per episode), so switching episodes never overwrites another one's progress or cover
+- External playback: Android hands the URL to a system player (for localhost streams it first asks to whitelist the app from battery optimization, otherwise playback is cut off in background); on desktop, localhost streams are copied to the clipboard instead, while remote links and local files are handed to the system default app
+- Can register as a system video player, so you can open videos with this app from the file manager or other apps
+
+### 📺 Cast to TV
+- DLNA casting to TV, works with P2P, VOD, 115 cloud drive and local files
+- App-to-app casting: push playback directly between PC and phone on the same network, with device auto-discovery, overlay speed control and cross-device resume; manual IP entry works as a fallback
 
 ### 📥 Download Management
 - Magnet link multi-file selection download (video and audio files only)
-- Download task card display (collection header + sub-file structure)
-- Support pause/resume/delete download tasks
-- Independent progress and speed display for sub-files
+- Download task cards: collection header + sub-file structure, each with its own progress and speed
+- Pause / resume / delete; 115 offline tasks shown as a tree with resumable transfers
+- Direct video links sniffed from web pages can be downloaded too; those tasks show up in the records page
+- For completed tasks, the sub-file list supports tap-a-row to play/preview, a playback-progress border around thumbnails for videos with watch history, and multi-image browsing for image tasks
 - Video first-frame thumbnail extraction
 
-### ☁️ 115 Netdisk
-- After login, browse cloud files right inside the app; videos play in original quality online (keep embedded subtitles)
-- One-tap offline download to 115, running remotely without using local bandwidth
+### ☁️ Cloud Drives (115 / Quark)
+- After login, browse your cloud drive right inside the app; videos play in original quality online (embedded subtitles preserved on 115)
+- Both 115 and Quark support QR-code login and cookie import as alternatives, credentials reusable across devices via clipboard
+- One-tap offline download of collected resources to 115, running remotely without using your bandwidth or disk (Quark has no offline download yet)
+- Sniffed 115/Quark share links on web pages can be transferred straight to your own drive — pick a folder and it runs
+- Upload images and covers to the drive; new folders can be created right in the directory picker
+- Smart naming: strips characters 115 does not allow in folder names, keeps everything else as-is, with a naming dialog for fine-tuning
+- File management: rename, multi-image preview, hierarchical back, and jump from a local download/playback record to the file's folder in the drive
 - Cloud files linked with local download/playback history for unified progress and resume
-- File management: rename, image preview, hierarchical back, and jump from local to the file's 115 folder
+- One-tap drive switching at the avatar (sign out supported); 115 search defaults to "match score" sorting
 
 ### 📜 Playback History
 - Auto-record playback progress, resume on reopen
-- Auto-cover fetch (prioritize collection cover)
-- Support multi-select delete playback records
-
-### ️ Cover Management
-- Support local upload cover images
-- Online search for cover images
-- Smart image detection
-- saveBase64 switch: save network covers as Base64, visible offline
-- Network image disk cache
+- Recorded per file (per episode): each episode keeps its own progress and cover, no overwriting
+- Covers come from frames captured automatically during playback, refreshed on exit or episode switch
+- Multi-select delete of playback records
 
 ### 🌐 Built-in Browser
-- Built-in browser, no need to switch apps
-- Auto-detect magnet links and ED2K links in pages
-- Ad blocking feature
-- Tab management
-- Settings page supports setting as default browser for quick capture of magnet/ED2K links in pages
+- Multi-tab browser, no need to switch apps to find resources
+- Auto-detect magnet and ED2K links in pages, one tap to collect
+- Video sniffing: auto-detect m3u8 / MP4 / direct CDN links on a page, play or download them directly
+- Ad blocking: anti-AD domain list + EasyList rules + network-layer interception; off by default on fresh installs, enable it in settings (the rules are aggressive and may block some in-page popups)
+- Can register as the system default browser, so links opened elsewhere come straight into this app
+- On Windows, registers the `magnet:` protocol, so magnet links clicked anywhere open in this app
 - Browsing history: auto-record visited pages, quickly return to recent ones
 
 ### 🔗 One-Click Open
-- Support one-click invoke third-party apps installed on system
-- Support opening: Xunlei, 115 Netdisk and other apps supporting magnet links and ED2K
-- Support opening various online magnet playback software
-- Support mark as downloaded feature, quick copy name for downloaded or empty collections, quick search in other apps
+- Launch third-party apps installed on your device: download managers, 115 cloud drive, and any player that handles magnet/ED2K links
+- For downloaded or empty favorites: copy the title and jump to an external app to search, or hand it straight to the built-in 115 drive search
+- Mark as downloaded, so it is easy to tell which ones are still worth searching for
 
 ### 💾 Data Backup
 - JSON format import/export
-- LAN transfer backup files
+- LAN transfer: scan a QR code or enter the address to send a backup file over the same WiFi
 - Backup management: rename, delete, mark as important
-- Diff comparison feature
+- Diff comparison: see what is different between a backup and your current collection before importing
 
 ### 🎨 Personalization Settings
-- Dark/Light mode switching
-- Multiple preset theme styles
-- Custom theme colors, network image wallpaper background
-- Support Chinese/English switching
+- Dark / Light mode switching
+- Multiple preset themes, plus a custom theme color
+- Background: solid color, image, online wallpaper, or a local MP4 video background — a built-in default background is included (mobile can pin one from a dropdown, turn it off anytime); a music icon appears bottom right when the video has an audio track, tap it to mute
+- Global UI scaling 80% - 120%
+- Chinese / English switching
+
+### 🖥️ Platform Differences
+
+| Feature | Windows | Android |
+|:---|:---|:---|
+| Magnet streaming playback | P2P | VOD + P2P |
+| App-to-app casting (push playback between PC and phone on the same network) | ✅ | ✅ |
+| System tray (minimize to tray, close confirm) | ✅ | — |
+| Notification-bar playback / download progress | — | ✅ |
+| Shows up in the system browser / "open with" chooser | ✅ | ✅ |
+| One-tap register as default browser in settings | ✅ | — (change it in system default apps settings) |
+| Register `magnet:` protocol | ✅ | ✅ |
+| Custom cache directory | ✅ | — |
+
+---
+
+## ⚠ Known Limitations
+
+- **VOD is Android only** and depends on a built-in acceleration engine; if it fails to initialize it falls back to P2P automatically. Desktop only has P2P
+- **P2P depends on seeds**: rare resources can take minutes to resolve or stutter during playback — that is not something the app can fix
+- **External playback on desktop**: external players cannot reach a localhost stream, so the URL is copied instead; remote links and local files are handed to the system app normally
+- **Series detection** is based on page structure, which varies a lot between sites; when it guesses wrong, add the episodes manually
+- **Ad blocking is off by default**; the rules are aggressive and may block legitimate in-page popups
+- **115 and Quark are third-party services**, so their features may break temporarily when they change their APIs; Quark has no offline download (no public API) and is positioned as a secondary drive — browsing, playback, download management and share transfer work
+- **Only Windows and Android have official builds**: Web / macOS / Linux / iOS stay compatible in code but need to be built by yourself
 
 ---
 
@@ -111,13 +163,15 @@ Go to [Releases](https://github.com/clever-heart/clever-heart-magnetic/releases/
 ### 📋 System Requirements
 
 - 🪟 Windows 10 or higher
-- 🤖 Android 5.0 or higher
+- 🤖 Android 8.0 or higher
 
 > 📌 **Note**: Currently only Windows and Android platforms are supported
 
 ---
 
 ## 🖼️ App Screenshots
+
+<!-- Screenshots were taken around v1.0.5; newer features (Quark drive, app-to-app casting, liquid glass UI, video background, casting, video sniffing, series collection) are not covered yet -->
 
 ### 💻 Windows Platform
 
@@ -145,7 +199,7 @@ Go to [Releases](https://github.com/clever-heart/clever-heart-magnetic/releases/
 
 |                                              Android-Settings                                               |                                             Android-Web Browsing                                              |
 |:-----------------------------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------------:|
-| <img src="./assets/image/phone-page-3.png" alt="Android-Record Management" style="width: 100%; max-width: 180px;"> | <img src="./assets/image/phone-page-4.png" alt="Android-Settings Page" style="width: 100%; max-width: 180px;"> |
+| <img src="./assets/image/phone-page-3.png" alt="Android-Settings" style="width: 100%; max-width: 180px;"> | <img src="./assets/image/phone-page-4.png" alt="Android-Web Browsing" style="width: 100%; max-width: 180px;"> |
 
 |                                             Android-Online Playback                                              | Android-Download Management |
 |:-----------------------------------------------------------------------------------------------------:|:---:|
@@ -161,9 +215,10 @@ Go to [Releases](https://github.com/clever-heart/clever-heart-magnetic/releases/
 
 ### 🚀 First Time Use
 
-1. Download and install the software
-2. Open the software and start adding your first collection
-3. Configure search sources and cover sources in settings
+1. After installing, the app already ships with a default explore source and a default cover source, so you can search right away
+2. To add your own explore source: Settings -> Explore Source Config -> Add, and use `{search-content}` as the keyword placeholder in the URL template
+3. To use a cloud drive: turn on the corresponding drive switch in settings first, then scan the QR code or import a cookie to log in (off by default)
+4. Updates: the app checks once on launch (at most once a day), you can also check manually in settings, and the changelog is readable in-app
 
 ### ➕ Add Collection
 
@@ -176,16 +231,16 @@ Go to [Releases](https://github.com/clever-heart/clever-heart-magnetic/releases/
 **Method 2: Add from Browser**
 1. Open built-in browser
 2. Visit resource website
-3. Software will auto-detect magnet/ED2K links in the page
-4. Click link to quick collect
+3. The app auto-detects magnet/ED2K links on the page, and sniffs out direct video links too
+4. Click a link to collect it; on series pages you can pull in the whole season at once
 
 ### 🎬 Online Playback
 
 1. Click magnet link in search results or collection list, resource parse page pops up
 2. Select file to play, click play button
 3. Android can choose VOD or P2P mode, desktop only supports P2P mode
-4. During playback, tap screen to show control bar: screenshot, subtitle settings, video adjustment, audio/subtitle switching, lock screen
-5. After exit, reopen same resource to resume
+4. During playback, tap screen to show control bar: screenshot, subtitle search & settings, video adjustment, audio/subtitle switching, lock screen
+5. After exit, reopen the same resource to resume; for series, each episode keeps its own progress
 
 ### ⬇️ Download Management
 
@@ -193,6 +248,13 @@ Go to [Releases](https://github.com/clever-heart/clever-heart-magnetic/releases/
 2. Download task cards display in download management page, click to expand and view sub-file details
 3. Support pause/resume/delete operations
 4. Android notification bar can view download progress
+
+### 📺 Cast to TV
+
+1. Tap the cast icon on the player; the app scans for cast devices on the same LAN
+2. Pick a device and playback is pushed to the TV; the player page can stop the cast
+3. Works with P2P, VOD, 115 cloud drive and local files
+4. App-to-app casting: PCs / phones with this app installed on the same network can push playback to each other; manual IP entry also works
 
 ### 🔄 Data Backup & Restore
 
@@ -219,24 +281,47 @@ Go to [Releases](https://github.com/clever-heart/clever-heart-magnetic/releases/
 A: All data is stored completely on your local device, not uploaded to any server.
 
 ### Q: How to switch devices?
-A: Use data backup feature to export backup file, then import on new device.
+A: Use data backup to export a backup file, then import it on the new device. On the same WiFi you can also use LAN transfer.
 
 ### Q: What link formats are supported?
-A: Support magnet links (magnet:?xt=...) and ED2K links (ed2k://...).
+A: Magnet links (magnet:?xt=...) and ED2K links (ed2k://...). You can also save web page links and parse resources from them later.
 
 ### Q: How to add custom search sources?
-A: Go to Settings -> Search Source Management, click add button, enter search source name and URL template.
+A: Go to Settings -> Explore Source Config, click add, then enter a name and a URL template using `{search-content}` as the keyword placeholder, e.g. `https://example.com/search?kw={search-content}`. A source without that placeholder only shows up in the explore list and does not take part in search.
 
 ### Q: What's the difference between VOD and P2P modes?
-A: VOD mode is only available on Android with fast download speed; P2P mode is available on all platforms without third-party SDK. Last selected mode is auto-remembered.
+A: VOD is Android only, uses built-in multi-source acceleration and usually starts and downloads faster for popular resources; it falls back to P2P automatically if init fails. P2P works on all platforms including Windows, needs no extra acceleration component, and depends more on how well the resource is seeded. The last selected mode is auto-remembered.
+
+### Q: Magnet parsing takes forever or just fails. What can I do?
+A: Parsing has to pull the torrent metadata from the DHT network or other nodes. Rare resources can take several minutes or simply have no seeds online — try again later, or load a .torrent file directly.
+
+### Q: The cloud drive says my login expired?
+A: The session is stored in secure local storage and can expire after a client update or cache clear. Just scan the QR code or import a cookie again. Both 115 and Quark support QR-code login and cookie import.
+
+### Q: A page looks broken or some buttons do nothing?
+A: Turn off ad blocking in settings and try again. The filter rules are aggressive and can block in-page popups.
+
+### Q: What does the app measure about me, and can I turn it off?
+A: Once per launch it sends an anonymous report containing only: a randomly generated local ID, platform and OS version, system language, and the counts of search / play / favorite / download actions. Search keywords, magnet links, favorite titles and file paths are never sent, and the server does not store IP addresses. There is no toggle for it at the moment; everything is anonymous counters that cannot be traced back to an individual.
 
 ---
 
 ## 🔐 Privacy Statement
 
-- ✅ All data stored completely locally, no user information uploaded
-- ✅ No user behavior data collected
-- ✅ Network requests only for search and fetching cover images
+- ✅ Favorites, playback history, downloaded files and cloud drive logins all stay on your device, nothing is uploaded
+- ✅ No search keywords, magnet links, favorite titles or file paths are collected; the server does not store IP addresses either
+- ✅ No third-party analytics SDK bundled (no Umeng, no Google Analytics)
+- ℹ️ There is a self-hosted anonymous counter: once per launch it sends a randomly generated local ID, platform and OS version, system language, and the **counts** of search / play / favorite / download actions (plain numbers, no content). It is used to see how many people are active and which versions are in use, and it cannot be traced back to an individual
+- ✅ Network requests only for search, resource parsing, cover images, cloud drive access, and the anonymous counter above
+
+---
+
+## 📄 Disclaimer
+
+- This app is only a **link management tool**: it collects, organizes, streams and downloads magnet / ED2K links. It does not store, host or distribute any resource files
+- Content you play or download comes from public P2P networks or your own cloud drive; the app cannot control whether it is legal
+- Follow the laws of your region and do not use it to download or share copyrighted material. You are responsible for how you use this software
+- This project is not affiliated with 115, Quark or any other third-party service. Features built on their APIs may change when those APIs change
 
 ---
 
@@ -250,131 +335,182 @@ If you have questions or suggestions, feel free to contact me via Bilibili or th
 
 ## 📝 Changelog
 
-### v1.0.8
+> Older versions are collapsed, click a title to expand.
+
+### v1.0.9 (2026-09-13)
+- ✨ New: Full Quark cloud drive integration — file browsing, online playback, download management, share-link transfer and transfer records, one-tap switching alongside the 115 drive; with browsing position memory, multi-image preview, multi-select file type filters and recycle-bin deletion
+- ✨ New: App-to-app casting — push playback directly between PC and phone on the same network, with device auto-discovery, overlay speed control and cross-device resume; manual IP entry as a fallback, with 115 and DLNA pipelines behavior-aligned
+- ✨ New: One-stop cloud-drive share transfer — sniff 115/Quark share links while browsing and optionally save them straight to your own drive (pick a folder and it runs)
+- ✨ New: Cookie import login for both cloud drives — an alternative to QR-code login, credentials reusable across devices via clipboard
+- ✨ New: LAN favorites quick sync — one-tap sync between devices on the same network
+- ✨ New: Player screenshot enhancements — new screenshot entry on mobile, open-screenshot-folder on desktop
+- ✨ New: Player keyboard shortcuts rebuilt with desktop enhancements
+- ✨ New: Built-in default video background + fixed-background dropdown on mobile, video background can be turned off anytime
+- ✨ New: 115 search adds "match score" sorting as the new default
+- 🎨 Improved: parallelized async startup to cut first-screen wait
+- 🎨 Improved: unified resource/episode/link selection dialogs — type filter, keyword search and ordering, with persisted filter state
+- 🎨 Improved: download records — tap completed sub-file rows to play/preview directly, playback-progress border, multi-image browsing
+- 🎨 Improved: liquid glass upgrade, clearer navigation, collapsible menu on mobile
+
+<details>
+<summary><b>v1.0.8</b> (2026-08-31)</summary>
+
 - ✨ New: Full web video sniffing pipeline — auto-detect videos while browsing (m3u8/MP4/extensionless CDN links)
 - ✨ New: Web link favorites — one-tap parse saved URLs, hybrid favorite cards show resource counts
 - ✨ New: Series collection quick favorite — auto-extract page episodes and save all (may not be fully stable)
 - ✨ New: Ad blocking full rewrite — anti-AD 100k+ domains + EasyList CSS rules + network-layer interception + smart scoring; off by default for new installs (may false-positive some page popups)
 - ✨ New: Liquid glass UI — unified liquid-glass bottom/top navigation, swipe left/right to switch modes/categories across four main pages
 - ✨ New: Video dynamic background — local MP4 loop playback with mute toggle icon
-- ✨ New: Resource dialog type filter — magnet/URL/ed2k multi-select chips with persistence
-- ✨ New: Register as system video player (Android/Windows can open videos from other apps)
-- ✨ New: Settings QQ group join entry, WebView stop button while loading
-- 🎨 Improved: Zero-blocking player exit persistence, control bar auto-hide extended to 10s, long-title marquee scrolling
-- 🎨 Improved: WebView script injection caching, block page autoplay, HLS playback acceleration
-- 🎨 Improved: Subscription update detection enhanced — web links/series sub-links included with dual-track merge
-- 🐛 Fixed: Wrong local IP selection on multi-NIC machines breaking LAN transfer, multiple magnet links swallowed by same page title
+- ✨ New: Resource dialog type filter — multi-select magnet/URL/ED2K chips, with persistence
+- ✨ New: Register as a system video player (pick this app to play videos from other apps on Android/Windows)
+- ✨ New: One-tap QQ group entry in settings, cancelable WebView loading with a stop button
+- 🎨 Improved: zero-blocking save on player exit, control bar auto-hide extended to 10s, marquee scrolling for long top-bar titles
+- 🎨 Improved: faster WebView script injection cache, blocking autoplay on web pages, faster HLS playback
+- 🎨 Improved: subscription update check now covers web links and series sub-links, with dual-track merge
+- 🐛 Fixed: LAN transfer failing on multi-NIC machines due to wrong local IP, multiple magnets swallowed by the same page title
 
-### v1.0.7
-- ✨ New: DLNA casting — support P2P/VOD/115/local file casting to TV
-- ✨ New: Magnet favorite subscription update detection — revisit source page to find new magnets with red badge, support merge; per-item subscription toggle
-- ✨ New: Subtitle search & mount interaction refactor — merge subtitle dialog into top tabs (tracks/online search), support more online subtitle sources
-- ✨ New: 115 smart rename dialog, filename lossless chunking rewrite; push directory dialog adds favorite option & mark downloaded
-- 🎨 Improved: Web nav bar shows title, input box & more menu streamlined
-- 🎨 Improved: Player UI refactor, mute on episode switch to eliminate artifacts
+</details>
 
-### v1.0.6
-- ✨ New: 115 upload images/covers, jump to directory after upload; directory selector supports creating new folders
-- ✨ New: Universal search history dropdown — explore, favorites, 115, records, new tab pages all support quick search history reuse
-- ✨ New: Playback mode switch — sequential/random play, speed limit extended to 5x with last selection remembered
-- ✨ New: Magnet parse top bar copy magnet link icon, magnet dialog inject torrent name button
-- ✨ New: Image grid 4:3 portrait layout
-- 🎨 Improved: Player eliminate progress bar/seconds flicker, stutter fix, episode selection/landscape/auto-next-episode optimizations
-- 🎨 Improved: Player mute before exit to eliminate async release echo, pre-init loading screen unified speed/peers display
-- 🎨 Improved: 115 file type filter supports multi-select, image preview path memory (back returns to album list)
-- 🎨 Improved: 115 jump-to-directory anchor positioning, pagination infinite loop fix
+<details>
+<summary><b>v1.0.7</b> (2026-08-15)</summary>
 
-- 🐛 Fixed: VOD first-play/episode-switch freeze (wait for sub-file seeding before returning proxy URL)
-- 🐛 Fixed: Playback record cover only uses exit/switch-episode screenshot (remove whatslink override & first-frame), sparse file progress misjudgment
-- 🐛 Fixed: media_kit pseudo-track filtering, multiple code audit defects (P0-P3)
+- ✨ New: DLNA casting to TV, works with P2P, VOD, 115 cloud drive and local files
+- ✨ New: Subscription update check for favorites — revisit the source page and new magnets get a red badge, ready to merge; can be toggled per item
+- ✨ New: Subtitle search & mount rewritten — one dialog with top tabs (subtitle tracks / online search), more online subtitle sources
+- ✨ New: 115 smart naming dialog, lossless block-based renaming; the push-to-folder dialog can now favorite and mark as downloaded
+- 🎨 Improved: web navigation bar shows the page title, cleaner input box and overflow menu
+- 🎨 Improved: player UI rework, muting during episode switches to kill audio artifacts
 
-### v1.0.5
-- ✨ New: 115 Netdisk integration — after login, browse cloud files inside the app, play videos in original quality online (keep embedded subtitles), one-tap offline download to 115
-- ✨ New: Cloud linked with local — 115 files merged into download/playback history for unified management, jump from local to the file's 115 folder; rename, multi-image preview, hierarchical back
-- ✨ New: Network image wallpaper background — set an online image as app background in one tap
-- ✨ New: Search top mode switch bar (subscription/local), explore source supports GET-link search configuration, easier management
-- ✨ New: Player external playback — Android launch system player, desktop copy playback link
-- ✨ New: Download history page 115 tree structure + resume (breakpoint) download, unified task style
+</details>
+
+<details>
+<summary><b>v1.0.6</b> (2026-08-01)</summary>
+
+- ✨ New: Upload images and covers to 115, jump to the folder after upload; create new folders right in the directory picker
+- ✨ New: Shared search history dropdown across explore, favorites, 115, history and new tab
+- ✨ New: Play mode switching — sequential / shuffle, speed limit raised to 5x and remembered
+- ✨ New: Copy magnet link button on the parse page top bar, inject torrent name in the magnet dialog
+- ✨ New: 4:3 vertical layout for the image grid
+- 🎨 Improved: no more flicker on the progress bar / elapsed time, stutter fixes, episode picker, landscape and auto-next tweaks
+- 🎨 Improved: mute before exiting the player to avoid async-release echo, loading screen shows speed/peers uniformly
+- 🎨 Improved: 115 file type filter supports multi-select, image preview remembers the path (back returns to the album list)
+- 🎨 Improved: 115 jump-to-folder anchoring, endless pagination fixed
+- 🐛 Fixed: VOD hanging on first play / episode switch (wait for sub-files before returning the proxy URL)
+- 🐛 Fixed: playback covers now only come from exit/episode-switch screenshots (removed whatslink override and first-frame capture), sparse file progress misjudgment
+- 🐛 Fixed: media_kit phantom track filtering and a batch of code audit findings (P0-P3)
+
+</details>
+
+<details>
+<summary><b>v1.0.5</b> (2026-07-24)</summary>
+
+- ✨ New: 115 cloud drive integration — browse your drive in-app after login, videos play in original quality online (embedded subtitles preserved), one-tap offline download
+- ✨ New: Drive linked with local data — 115 files join the unified download / playback history, jump from a local record to the file's folder
+- ✨ New: Online image wallpaper — set any online picture as the app background
+- ✨ New: Top mode switch on the search page (subscription / local), explore sources support GET-link search config
+- ✨ New: External playback — Android launches the system player, desktop copies the playback link
+- ✨ New: 115 tree structure + resumable transfers on the records page, unified download task styling
 - ✨ New: Browsing history, quickly return to recently visited pages
-- 🎨 Improved: Player resume seek more stable, speed selection remembers last, MPV log level follows preference, more accurate progress stats
-- 🎨 Improved: WebView cover/background picker experience (reuse decoded bytes, remove click-to-select)
-- 🎨 Improved: 115 friendly error messages, unified session-expired re-login (pops only once)
-- 🐛 Fixed: Android 10 storage permission, subtitle 403, login not persisted and other issues
+- 🎨 Improved: more reliable resume position, remembered playback speed, MPV log level follows preference, more accurate progress stats
+- 🎨 Improved: WebView cover / background picking (reuse decoded bytes, removed pick-on-tap)
+- 🎨 Improved: friendlier 115 error messages, session expiry triggers a single re-login prompt
+- 🐛 Fixed: Android 10 storage permission compatibility, subtitle 403, login not persisting and more
 
-### v1.0.4
-- ✨ New: Magnet online playback — VOD (Android only) and P2P (all platforms) modes, support multi-file selection playback
-- ✨ New: Player — subtitle search/settings, screenshot, resume playback, audio/subtitle switching, video adjustment (brightness/contrast/saturation/super resolution), lock screen
-- ✨ New: Download management — multi-file selection download, task cards (collection+sub-files), pause/resume/delete, independent progress
-- ✨ New: Playback history — auto-record progress and resume, auto-cover fetch, multi-select delete
-- ✨ New: Enhanced cover management — saveBase64 switch, network image disk cache
-- ✨ New: Android notification bar — playback progress/download details, VOD/P2P mode tags
-- ✨ New: Desktop system tray — minimize to tray, close confirmation, ESC back
-- ✨ New: Changelog Markdown rendering and image display
-- 🎨 Improved: Tracker CDN mirrors, magnet parse fullscreen page, LAN discovery
-- 🐛 Fixed: Subtitle settings/track sync, P2P false completion, empty input crash, Android Release crash
+</details>
 
-### v1.0.3
-- ✨ New: Avatar upload and cropping feature
-- ✨ New: All-platform image cropping feature
-- ✨ New: Config management system (local + subscription source mode)
-- ✨ New: URL import config
+<details>
+<summary><b>v1.0.4</b> (2026-07-01)</summary>
+
+- ✨ New: Magnet streaming playback — VOD (Android only) and P2P (all platforms), with multi-file selection
+- ✨ New: Player — subtitle search/settings, screenshot, resume, audio/subtitle track switching, video adjustment (brightness/contrast/saturation), lock screen
+- ✨ New: Download management — multi-file selection, task cards (collection + sub-files), pause/resume/delete, independent progress
+- ✨ New: Playback history — auto progress record and resume, auto cover, multi-select delete
+- ✨ New: Cover management — saveBase64 switch, network image disk cache
+- ✨ New: Android notification bar — playback progress / download details, VOD/P2P mode badge
+- ✨ New: Desktop system tray — minimize to tray, close confirm, ESC to go back
+- ✨ New: Changelog rendered from Markdown with image support
+- 🎨 Improved: Tracker CDN mirrors, full-screen magnet parse page, LAN discovery
+- 🐛 Fixed: subtitle settings / track sync, fake P2P completion, crash on empty input, Android release crash
+
+</details>
+
+<details>
+<summary><b>v1.0.3</b> (2026-04-21)</summary>
+
+- ✨ New: Avatar upload and cropping
+- ✨ New: Image cropping on all platforms
+- ✨ New: Config management system (local + subscription mode)
+- ✨ New: Import config from URL
 - ✨ New: Global scaling support (80%-120%)
-- ✨ New: Explore page UI optimization
-- ✨ New: Collection page sorting (random sort + transparency)
-- ✨ New: Resource list (type tags + size + auto-open)
+- ✨ New: Explore page UI improvements
+- ✨ New: Favorites sorting (random shuffle + opacity)
+- ✨ New: Resource list (type badge + size + auto open)
 - ✨ New: Magnet/ED2K link detection and filtering
-- ✨ New: Fullscreen background (glass overlay + blur effect)
+- ✨ New: Fullscreen background (glass overlay + blur)
 - ✨ New: Image compression settings
-- ✨ New: Collection category save
-- ✨ New: Cache separation (app/browser)
-- ✨ New: Windows custom cache directory
-- ✨ New: Tab auto-scroll
-- ✨ New: External app selector (universal)
-- 🎨 Improved: Design token system, code splitting (13 components)
-- 🎨 Improved: RegExp cache, icon unification
-- 🎨 Improved: List interaction, image loading performance
-- 🐛 Fixed: Background image file leak
+- ✨ New: Favorite categories saved
+- ✨ New: Cache separation (app / browser)
+- ✨ New: Custom cache directory on Windows
+- ✨ New: Auto-scrolling tabs
+- ✨ New: Generic external app picker
+- 🎨 Improved: design token system, code split into 13 components
+- 🎨 Improved: RegExp caching, unified icons
+- 🎨 Improved: list interactions, image loading performance
+- 🐛 Fixed: background image file leak
 - 🐛 Fixed: 32-bit Base32 magnet links
-- 🐛 Fixed: ED2K links cannot open
-- 🐛 Fixed: Magnet link detection and double-click open
-- 🐛 Fixed: Pagination/transparency/zoom slider issues
-- 🐛 Fixed: Collection category filter and backup path issues
-- 🐛 Fixed: SQL syntax error
-- 🐛 Fixed: Installer 64-bit architecture
+- 🐛 Fixed: ED2K links not opening
+- 🐛 Fixed: magnet link detection and double-tap to open
+- 🐛 Fixed: pagination, opacity and scaling slider issues
+- 🐛 Fixed: favorite category filter and backup path issues
+- 🐛 Fixed: SQL syntax errors
+- 🐛 Fixed: 64-bit architecture in the installer
 
-### v1.0.2
-- ✨ New: Add Baidu Netdisk, Quark Netdisk magnet download integration [Requested by 小黑盒-疯狂大马猴zd]
-- ✨ New: Add user-defined display scaling feature [Requested by QQ-氨基酸奶]
-- 🎨 Improved: Mobile browser URL input interaction experience
-- 🎨 Improved: Backup management dialog uses dynamic theme color instead of hardcoded blue
-- 🎨 Improved: Settings page refresh logic, fix scroll position reset issue
-- ⚡ Improved: Optimize backup loading performance, quickly skip non-matching backup files
-- 🐛 Fixed: Fix Windows title bar buttons invisible issue
-- 📊 New: Add Umeng analytics feature (optional, requires user consent)
-- 🔒 New: Add privacy policy confirmation dialog
-- 🔧 Adjusted: Disable default Google Analytics
+</details>
 
-### v1.0.1
-- 🎨 Improved: Collection page filter UI beautification and add download status filter
-- 🎨 Improved: Optimize PC collection page layout and add window size save feature
-- 🎨 Improved: Optimize update check mechanism, add manual check frequency limit
-- 🎨 Improved: Remove display quantity limit for backup details and diff comparison dialogs
-- 🐛 Fixed: Fix ED2K link share format issue
-- 🐛 Fixed: Fix merge import logic and optimize code structure
+<details>
+<summary><b>v1.0.2</b> (2026-03-14)</summary>
 
-### v1.0.0
+- ✨ New: Hand magnet downloads off to Baidu or Quark cloud drive apps (requested by 小黑盒-疯狂大马猴zd)
+- ✨ New: User-defined display scaling (requested by QQ-氨基酸奶)
+- 🎨 Improved: mobile browser URL input interaction
+- 🎨 Improved: backup dialog now uses the dynamic theme color instead of hardcoded blue
+- 🎨 Improved: settings page refresh logic, no more scroll position reset
+- ⚡ Improved: backup loading performance, unmatched backup files are skipped fast
+- 🐛 Fixed: Windows title bar buttons invisible
+- 🔒 New: privacy policy confirmation dialog
+- 🔧 Changed: disabled the bundled Google Analytics
+
+</details>
+
+<details>
+<summary><b>v1.0.1</b> (2026-03-11)</summary>
+
+- 🎨 Improved: favorites filter UI, added download status filter
+- 🎨 Improved: PC favorites layout, window size is saved
+- 🎨 Improved: update check mechanism with rate limiting for manual checks
+- 🎨 Improved: removed display limits in the backup detail and diff dialogs
+- 🐛 Fixed: ED2K link share format
+- 🐛 Fixed: merge import logic, code structure cleanup
+
+</details>
+
+<details>
+<summary><b>v1.0.0</b> (2026-03-09)</summary>
+
 - 🎉 First release
-- ✨ Support magnet/ED2K link collection management
-- 📂 Support category management
-- 💾 Support data backup and restore
-- 📡 Support LAN transfer
-- 🌍 Support multi-language (Chinese/English)
+- ✨ Magnet / ED2K link collection management
+- 📂 Category management
+- 💾 Data backup and restore
+- 📡 LAN transfer
+- 🌍 Multi-language (Chinese / English)
+
+</details>
 
 ---
 
 <div align="center">
 
-**If this software helps you, please give a ⭐ Star to support!**
+**If this software helps you, please give it a ⭐ Star!**
 
 Made with ❤️ by 咕噜咕噜大法师
 
