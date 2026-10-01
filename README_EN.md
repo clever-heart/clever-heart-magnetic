@@ -14,7 +14,7 @@ QQ Group: 629077739
 <div align="center">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Android-brightgreen.svg" alt="Platform">
   <img src="https://img.shields.io/badge/Language-Flutter-blue.svg" alt="Language">
-  <img src="https://img.shields.io/badge/Version-1.0.9-orange.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-1.1.0-orange.svg" alt="Version">
 </div>
 
 <div align="right">
@@ -66,6 +66,7 @@ QQ Group: 629077739
   - **P2P** (all platforms, including Windows): built-in libtorrent, no third-party SDK needed
 - Magnet metadata is resolved through multiple channels; once the file list is out you can play a single episode or everything
 - Player: online subtitle search & mount, subtitle/audio track switching, video adjustment (brightness/contrast/saturation), screenshot save, lock screen, 0.25x - 5x speed, sequential / shuffle / repeat one / repeat all
+- Real-time super resolution (Windows): built-in CNN model upscales each frame, 5 levels on desktop, toggleable
 - Both the speed and the play mode are remembered from last time
 - Resume records are kept per file (per episode), so switching episodes never overwrites another one's progress or cover
 - External playback: Android hands the URL to a system player (for localhost streams it first asks to whitelist the app from battery optimization, otherwise playback is cut off in background); on desktop, localhost streams are copied to the clipboard instead, while remote links and local files are handed to the system default app
@@ -83,14 +84,15 @@ QQ Group: 629077739
 - For completed tasks, the sub-file list supports tap-a-row to play/preview, a playback-progress border around thumbnails for videos with watch history, and multi-image browsing for image tasks
 - Video first-frame thumbnail extraction
 
-### ☁️ Cloud Drives (115 / Quark)
+### ☁️ Cloud Drives (115 / Quark / Guangyapan)
 - After login, browse your cloud drive right inside the app; videos play in original quality online (embedded subtitles preserved on 115)
-- Both 115 and Quark support QR-code login and cookie import as alternatives, credentials reusable across devices via clipboard
-- One-tap offline download of collected resources to 115, running remotely without using your bandwidth or disk (Quark has no offline download yet)
-- Sniffed 115/Quark share links on web pages can be transferred straight to your own drive — pick a folder and it runs
+- 115 and Quark support QR-code login and cookie import as alternatives; Guangyapan supports phone-number + verification-code login; credentials reusable across devices via clipboard
+- One-tap offline download of collected resources to 115 or Guangyapan, running remotely without using your bandwidth or disk (Quark has no offline download yet)
+- Sniffed 115/Quark/Guangyapan share links on web pages can be transferred straight to your own drive — pick a folder and it runs
 - Upload images and covers to the drive; new folders can be created right in the directory picker
 - Smart naming: strips characters 115 does not allow in folder names, keeps everything else as-is, with a naming dialog for fine-tuning
 - File management: rename, multi-image preview, hierarchical back, and jump from a local download/playback record to the file's folder in the drive
+- Long-press a cloud file to extract it as a favorite (images are downloaded and turned into covers, other files create an empty favorite by name)
 - Cloud files linked with local download/playback history for unified progress and resume
 - One-tap drive switching at the avatar (sign out supported); 115 search defaults to "match score" sorting
 
@@ -337,7 +339,23 @@ If you have questions or suggestions, feel free to contact me via Bilibili or th
 
 > Older versions are collapsed, click a title to expand.
 
-### v1.0.9 (2026-09-13)
+### v1.1.0 (2026-09-28)
+- ✨ New: Full Guangyapan cloud drive integration — file browsing, upload, download, offline push, share transfer, one-tap switching alongside 115/Quark; phone-number + verification-code login
+- ✨ New: Real-time super resolution — Windows built-in CNN model upscales each frame, 5 levels on desktop
+- ✨ New: Extract cloud file as favorite — long-press a cloud file to extract it as a favorite (images downloaded and turned into covers, other files create an empty favorite by name), aligned across 115/Quark/Guangyapan
+- ✨ New: Upload dialog main button label switches with selection (Upload / Save File)
+- 🎨 Improved: cloud drive type tag colors unified with engine colors for visual consistency
+- 🎨 Improved: magnet parse file-row checkbox moved to row start, type badge spacing tuned
+- 🐛 Fixed: tapping an already-finished episode no longer skips to the next (clears resume progress on completion)
+- 🐛 Fixed: 115 offline task polling throttled to avoid risk control (adaptive backoff + pause when tab hidden)
+- 🐛 Fixed: Android external-launch warm start uses homeWidget to switch display, avoiding page stacking
+- 🐛 Fixed: upload dialog select-all / deselect-all wording corrected (multi-select = magnet/ED2K)
+- 🐛 Fixed: filter bar / screenshot / info bar no longer vanish when all types hidden (real deadlock fix), empty state now shows clear guidance
+- 🐛 Fixed: cross-origin iframe magnet sniffing (wrapper-type sites)
+
+<details>
+<summary><b>v1.0.9</b> (2026-09-13)</summary>
+
 - ✨ New: Full Quark cloud drive integration — file browsing, online playback, download management, share-link transfer and transfer records, one-tap switching alongside the 115 drive; with browsing position memory, multi-image preview, multi-select file type filters and recycle-bin deletion
 - ✨ New: App-to-app casting — push playback directly between PC and phone on the same network, with device auto-discovery, overlay speed control and cross-device resume; manual IP entry as a fallback, with 115 and DLNA pipelines behavior-aligned
 - ✨ New: One-stop cloud-drive share transfer — sniff 115/Quark share links while browsing and optionally save them straight to your own drive (pick a folder and it runs)
@@ -351,6 +369,8 @@ If you have questions or suggestions, feel free to contact me via Bilibili or th
 - 🎨 Improved: unified resource/episode/link selection dialogs — type filter, keyword search and ordering, with persisted filter state
 - 🎨 Improved: download records — tap completed sub-file rows to play/preview directly, playback-progress border, multi-image browsing
 - 🎨 Improved: liquid glass upgrade, clearer navigation, collapsible menu on mobile
+
+</details>
 
 <details>
 <summary><b>v1.0.8</b> (2026-08-31)</summary>
