@@ -14,7 +14,7 @@ QQ Group: 629077739
 <div align="center">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Android-brightgreen.svg" alt="Platform">
   <img src="https://img.shields.io/badge/Language-Flutter-blue.svg" alt="Language">
-  <img src="https://img.shields.io/badge/Version-1.1.0-orange.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-1.1.1-orange.svg" alt="Version">
 </div>
 
 <div align="right">
@@ -339,7 +339,29 @@ If you have questions or suggestions, feel free to contact me via Bilibili or th
 
 > Older versions are collapsed, click a title to expand.
 
-### v1.1.0 (2026-09-28)
+### v1.1.1 (2026-12-05)
+- ✨ New: Parallel chunked direct downloads — work pool with per-chunk resume and automatic fallback to single stream; 115 stays single-stream due to CDN range limits
+- ✨ New: Player danmaku — auto-match danmaku for local videos plus online search, toggle and adjust in the player
+- ✨ New: Subtitle sync and timing — ±120s slider with live preview, [ ] keys for 0.5s steps, embedded subtitles take priority
+- ✨ New: LAN sharing — share and play files with devices on the same network, auto-discovery / pairing code / QR access, with episode selection and batch download
+- ✨ New: Unified upload for all three drives — one entry and record page for 115/Quark/Guangyapan, folder-tree upload, smart naming, chunked and instant upload; records expand by folder
+- ✨ New: Push magnet to cloud from the parser — push a whole magnet to 115/Guangyapan offline on every platform, auto-play the first video after parsing
+- ✨ New: Cloud links and credentials — clipboard recognizes share links and codes for one-tap transfer, login info exportable across devices
+- ✨ New: Douban metadata for favorites — one-tap rating / year / genre / synopsis / poster
+- 🎨 Improved: Web sniffing and parsing — results appear instantly, more reliable episode detection, Windows sniffing crash fixed
+- 🎨 Improved: Faster Windows exit — skips roughly 5s of native teardown
+- 🎨 Improved: Drive and player interactions — folder dialog auto-enters new folders and sorts by date, fallback link when a transcoded URL fails, no more blank tabs on switch
+- 🎨 Improved: all sniffing scripts enabled by default except ad blocking; video sniffing no longer needs manual activation
+- 🐛 Fixed: Green screen on some phones — mobile hardware decoding switched to copy mode, background layer follows the same preference, existing users migrate automatically
+- 🐛 Fixed: Douban metadata lost on backup round-trip, Quark breadcrumb repeating dozens of folder names
+- 🐛 Fixed: Episodes missed on some pages, dialog overflow at high zoom
+- 🐛 Fixed: Quark offline deletion still removing tasks on Cancel, 115 share transfer "parameter error"
+- 🐛 Fixed: Episode detection is now read-only, no longer auto-clicking page buttons and causing redirects
+- 🐛 Fixed: missing download/playback/sharing notifications on some devices, with live playback progress
+
+<details>
+<summary><b>v1.1.0</b> (2026-09-28)</summary>
+
 - ✨ New: Full Guangyapan cloud drive integration — file browsing, upload, download, offline push, share transfer, one-tap switching alongside 115/Quark; phone-number + verification-code login
 - ✨ New: Real-time super resolution — Windows built-in CNN model upscales each frame, 5 levels on desktop
 - ✨ New: Extract cloud file as favorite — long-press a cloud file to extract it as a favorite (images downloaded and turned into covers, other files create an empty favorite by name), aligned across 115/Quark/Guangyapan
@@ -352,6 +374,8 @@ If you have questions or suggestions, feel free to contact me via Bilibili or th
 - 🐛 Fixed: upload dialog select-all / deselect-all wording corrected (multi-select = magnet/ED2K)
 - 🐛 Fixed: filter bar / screenshot / info bar no longer vanish when all types hidden (real deadlock fix), empty state now shows clear guidance
 - 🐛 Fixed: cross-origin iframe magnet sniffing (wrapper-type sites)
+
+</details>
 
 <details>
 <summary><b>v1.0.9</b> (2026-09-13)</summary>
